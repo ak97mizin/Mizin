@@ -58,11 +58,17 @@ main{position:relative}
 .top::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-44px;z-index:-1;pointer-events:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%)}
 .totop{position:fixed;right:max(16px,var(--gut));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:21;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--navy);font:400 22px/1 var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(22,20,69,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:not(.on){visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s linear .3s}
+/* на телефоне, пока виден баннер cookies, кнопка «наверх» поднимается над ним */
+@media (max-width:560px){body:has(#ck:not([hidden])) .totop{bottom:calc(var(--ckh,190px) + 24px + env(safe-area-inset-bottom,0px))}}
 .resmini{display:none}
 @media (max-width:900px){
   .resmini{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:fixed;left:var(--gut);right:var(--gut);bottom:0;z-index:22;border:0;border-radius:12px 12px 0 0;background:#fff;color:var(--ink);padding:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) calc(18px + env(safe-area-inset-bottom,0px));text-align:left;font:inherit;cursor:pointer;box-shadow:0 -8px 28px rgba(22,20,69,.28);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .resmini.on{transform:none}
+  /* спрятанная плашка не только уезжает вниз, но и становится невидимой — иначе на телефонах с плавающей панелью браузера её край может выглядывать снизу */
+  .resmini:not(.on){visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
   .resmini.instant{transition:none}
+  .resmini[hidden]{display:none!important}
   .resmini span{display:grid;gap:6px;min-width:0}
   .resmini span:last-child{text-align:right}
   .resmini small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:600;line-height:1.2}
@@ -1062,7 +1068,9 @@ function gaEvent(n,p){if(window.gtag)gtag("event",n,p||{})}
   function set(x){try{localStorage.setItem("ck",x)}catch(e){}ck.hidden=true;if(x==="yes")gaLoad();else if(window.__ga){document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim();if(/^_ga/.test(n))document.cookie=n+"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain="+location.hostname.replace(/^www\./,".")});location.reload()}}
   if(v==="yes")gaLoad();else if(v!=="no")ck.hidden=false;
   $("ck-yes").onclick=function(){set("yes")};$("ck-no").onclick=function(){set("no")};
-  $("ck-open").onclick=function(){ck.hidden=false};
+  $("ck-open").onclick=function(){ck.hidden=false;ckH()};
+  function ckH(){if(!ck.hidden)document.documentElement.style.setProperty("--ckh",ck.offsetHeight+"px")}
+  ckH();addEventListener("resize",ckH);if(window.ResizeObserver)new ResizeObserver(ckH).observe(ck);
 })();
 /* ===== Заявка ===== */
 (function(){
@@ -1127,14 +1135,15 @@ function miniSet(st){
   if(!slide)requestAnimationFrame(function(){rm.classList.remove("instant")});
 }
 function miniUpd(){
-  if(document.getElementById("calc").hidden||!matchMedia("(max-width:900px)").matches){miniSet("off");return}
+  rm.hidden=document.getElementById("calc").hidden; /* калькулятор скрыт — плашки с его итогом на странице нет совсем */
+  if(rm.hidden||!matchMedia("(max-width:900px)").matches){miniSet("off");return}
   var c=document.getElementById("calc").getBoundingClientRect(),card=document.querySelector("#calc .res").getBoundingClientRect(),H=innerHeight;
   if(c.top>H*0.55||c.bottom<H*0.3){miniSet("off");return}
   rm.style.left=card.left+"px";rm.style.right=(document.documentElement.clientWidth-card.right)+"px";
   var mtop=H-rm.offsetHeight;
   miniSet(card.top>mtop?"on":"docked");
 }
-addEventListener("scroll",function(){requestAnimationFrame(miniUpd)},{passive:true});addEventListener("resize",miniUpd);
+addEventListener("scroll",function(){requestAnimationFrame(miniUpd)},{passive:true});addEventListener("resize",miniUpd);miniUpd();
 rm.addEventListener("click",function(){document.querySelector("#calc .res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 rangeFill();
 (function(){var tp=document.querySelector(".top"),h=document.querySelector(".hero");function f(){tp.classList.toggle("onhero",h.getBoundingClientRect().bottom>60)}addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f();})();
