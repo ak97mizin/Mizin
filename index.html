@@ -9,9 +9,9 @@
 <meta property="og:site_name" content="Mizin Architect">
 <meta property="og:title" content="Mizin Architect — бюро ландшафтной архитектуры">
 <meta property="og:description" content="Благоустройство под ключ: парки, дворы, набережные, детские и спортивные площадки. От анализа участка до авторского надзора. Ереван.">
-<meta property="og:url" content="https://ak97mizin.github.io/Mizin/">
-<meta property="og:image" content="https://ak97mizin.github.io/Mizin/og-image.jpg">
-<link rel="canonical" href="https://ak97mizin.github.io/Mizin/">
+<meta property="og:url" content="https://mizinarchitect.com/">
+<meta property="og:image" content="https://mizinarchitect.com/og-image.jpg">
+<link rel="canonical" href="https://mizinarchitect.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -179,6 +179,20 @@ html[lang="hy"] .hero h1{line-height:.92;font-weight:900;letter-spacing:-.035em}
 
 /* modal */
 dialog{border:0;padding:0;margin:auto;width:min(1360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:12px;background:transparent;color:var(--ink);overflow:hidden}
+
+/* команда */
+.tmg{display:grid;grid-template-columns:1fr;gap:clamp(36px,4vw,56px);margin-top:clamp(28px,3.5vw,48px)}
+@media (max-width:759px){.tm-ph{max-width:260px}}
+@media (min-width:760px){.tmg{grid-template-columns:1fr 1fr;max-width:760px}.tm-role{min-height:3.2em}}
+.tm{display:grid;gap:18px;align-content:start}
+.tm-ph{position:relative;width:100%;max-width:340px;overflow:hidden;border-radius:8px;aspect-ratio:4/5;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.tm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.tm-ph-ic{width:34%;fill:none;stroke:rgba(255,255,255,.45);stroke-width:2.2;stroke-linecap:round}
+.tm-exp{display:flex;align-items:baseline;gap:10px;color:rgba(255,255,255,.75);font-size:15px;line-height:1.3}
+.tm-num{font:500 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.04em;color:#fff}
+.tm h3{font:500 clamp(22px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.02em;margin-top:4px}
+.tm-role{color:#fff;font-weight:600;margin-top:2px}
+.tm-bio{color:rgba(255,255,255,.82);max-width:46ch;margin-top:6px}
 dialog::backdrop{background:rgba(22,20,69,.72);backdrop-filter:blur(4px)}
 /* пока открыта карточка или политика — страница под ней не прокручивается */
 html{scrollbar-gutter:stable}
@@ -390,6 +404,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
       <a href="#projects" data-t="nav_projects"></a>
       <a href="#process" data-t="nav_process"></a>
       <a href="#advantages" data-t="nav_adv"></a>
+      <a href="#team" data-t="nav_team" hidden></a>
       <a href="#calc" data-t="nav_calc" hidden></a>
       <a href="#contact" data-t="nav_contact"></a>
     </nav>
@@ -515,6 +530,38 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
           <h3 class="word" data-w="a6"></h3>
           <p data-t="a6d"></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" hidden> <!-- блок «Команда» временно скрыт: чтобы вернуть, уберите hidden здесь и в меню -->
+    <div class="wrap">
+      <h2 data-t="team_h"></h2>
+      <div class="tmg">
+        <article class="tm">
+          <div class="tm-ph">
+            <img src="img/team-2.jpg" alt="" data-ta="t2_name" loading="lazy" onerror="this.remove()">
+            <svg class="tm-ph-ic" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="20"/><path d="M22 104c4-22 20-34 38-34s34 12 38 34"/></svg>
+          </div>
+          <div class="tm-tx">
+            <p class="tm-exp"><span class="tm-num" data-t="t2_num"></span><span data-t="t2_exp"></span></p>
+            <h3 data-t="t2_name"></h3>
+            <p class="tm-role" data-t="t2_role"></p>
+            <p class="tm-bio" data-t="t2_bio"></p>
+          </div>
+        </article>
+        <article class="tm">
+          <div class="tm-ph">
+            <img src="img/team-1.jpg" alt="" data-ta="t1_name" loading="lazy" onerror="this.remove()">
+            <svg class="tm-ph-ic" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="20"/><path d="M22 104c4-22 20-34 38-34s34 12 38 34"/></svg>
+          </div>
+          <div class="tm-tx">
+            <p class="tm-exp"><span class="tm-num" data-t="t1_num"></span><span data-t="t1_exp"></span></p>
+            <h3 data-t="t1_name"></h3>
+            <p class="tm-role" data-t="t1_role"></p>
+            <p class="tm-bio" data-t="t1_bio"></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -667,6 +714,7 @@ ru:{
  st3:"Рабочая документация", st3d:["Рабочий проект","Чертежи и спецификации","Подбор оборудования и материалов"],
  st4:"Реализация и надзор", st4d:["Подрядчики и производители","Контроль изготовления","Авторский надзор на объекте"],
  adv_h:"Что вы получаете",
+ nav_team:"Команда", team_h:"Команда", t1_num:"35+", t1_exp:"лет опыта", t1_name:"Дмитрий Самодов", t1_role:"Шеф-архитектор", t1_bio:"Консультирует проекты бюро по архитектурным решениям.", t2_num:"8", t2_exp:"лет опыта", t2_name:"Александр Мизин", t2_role:"Ландшафтный архитектор<br>Руководитель проектов", t2_bio:"Ведёт проект от анализа участка до авторского надзора и остаётся вашим контактным лицом на всех этапах.",
  a1:"Один ответственный", a1d:"У вас один контактный человек на всех этапах, от первой встречи до сдачи объекта.",
  a2:"Соблюдаем сроки", a2d:"Реалистичный график и контроль на каждом этапе.",
  a3:"Предсказуемый бюджет", a3d:"Все расходы согласуются заранее, без скрытых платежей. Помогаем оценить стоимость материалов и оборудования уже на стадии концепции.",
@@ -703,6 +751,7 @@ en:{
  st3:"Working documentation", st3d:["Detailed design","Drawings and specifications","Selection of equipment and materials"],
  st4:"Construction and supervision", st4d:["Contractors and manufacturers","Production control","Designer's supervision on site"],
  adv_h:"What you get",
+ nav_team:"Team", team_h:"Team", t1_num:"35+", t1_exp:"years of experience", t1_name:"Dmitry Samodov", t1_role:"Chief Architect", t1_bio:"Advises on the architectural side of the studio’s projects.", t2_num:"8", t2_exp:"years of experience", t2_name:"Alexander Mizin", t2_role:"Landscape Architect<br>Project Lead", t2_bio:"Leads each project from site analysis to construction supervision and stays your single point of contact throughout.",
  a1:"One person in charge", a1d:"You have one contact person at every stage, from the first meeting to the handover.",
  a2:"Deadlines kept", a2d:"A realistic schedule and control at every stage.",
  a3:"Predictable budget", a3d:"All costs are agreed in advance, with no hidden fees. We help estimate materials and equipment costs as early as the concept stage.",
@@ -739,6 +788,7 @@ hy:{
  st3:"Աշխատանքային փաստաթղթեր", st3d:["Աշխատանքային նախագիծ","Գծագրեր և բնութագրեր","Սարքավորումների և նյութերի ընտրություն"],
  st4:"Իրականացում և հսկողություն", st4d:["Կապալառուներ և արտադրողներ","Արտադրության վերահսկում","Հեղինակային հսկողություն օբյեկտում"],
  adv_h:"Ինչ եք ստանում",
+ nav_team:"Թիմ", team_h:"Թիմ", t1_num:"35+", t1_exp:"տարվա փորձ", t1_name:"Դմիտրի Սամոդով", t1_role:"Գլխավոր ճարտարապետ", t1_bio:"Խորհրդատվություն է տալիս բյուրոյի նախագծերին ճարտարապետական լուծումների հարցում։", t2_num:"8", t2_exp:"տարվա փորձ", t2_name:"Ալեքսանդր Միզին", t2_role:"Լանդշաֆտային ճարտարապետ<br>Նախագծերի ղեկավար", t2_bio:"Ղեկավարում է նախագիծը տարածքի վերլուծությունից մինչև հեղինակային հսկողություն և բոլոր փուլերում մնում է ձեր կոնտակտային անձը։",
  a1:"Մեկ պատասխանատու", a1d:"Բոլոր փուլերում ունեք մեկ կոնտակտային անձ՝ առաջին հանդիպումից մինչև օբյեկտի հանձնումը։",
  a2:"Պահպանում ենք ժամկետները", a2d:"Իրատեսական ժամանակացույց և վերահսկում յուրաքանչյուր փուլում։",
  a3:"Կանխատեսելի բյուջե", a3d:"Բոլոր ծախսերը համաձայնեցվում են նախապես, առանց թաքնված վճարների։ Օգնում ենք գնահատել նյութերի և սարքավորումների արժեքը դեռ կոնցեպցիայի փուլում։",
