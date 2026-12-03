@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mizin Architect — бюро ландшафтной архитектуры</title>
+<title>Mizin Architect — ландшафтная архитектура</title>
 <meta name="description" content="Благоустройство под ключ: парки, дворы, набережные, детские и спортивные площадки. От анализа участка до авторского надзора. Ереван.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mizin Architect">
-<meta property="og:title" content="Mizin Architect — бюро ландшафтной архитектуры">
+<meta property="og:title" content="Mizin Architect — ландшафтная архитектура">
 <meta property="og:description" content="Благоустройство под ключ: парки, дворы, набережные, детские и спортивные площадки. От анализа участка до авторского надзора. Ереван.">
 <meta property="og:url" content="https://mizinarchitect.com/">
 <meta property="og:image" content="https://mizinarchitect.com/og-image.jpg">
@@ -216,6 +216,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .gnav.l{left:12px}.gnav.r{right:12px}
 .info{overflow-y:auto;min-height:0;background:var(--paper);padding:clamp(24px,3vw,44px);display:grid;gap:18px;align-content:start}
 .info h3{font:500 clamp(26px,2.8vw,38px)/1.05 var(--display);letter-spacing:-.03em;padding-right:44px}
+.proj-note{margin:14px 0 clamp(36px,4vw,56px);max-width:60ch;font-size:15px;line-height:1.5;color:rgba(255,255,255,.62)}
 .facts{display:flex;flex-wrap:wrap;gap:2px 0;font-size:15px;color:var(--muted)}
 .facts span{overflow-wrap:anywhere}
 .facts span:not(:last-child)::after{content:"•";margin:0 .6em;color:var(--red)}
@@ -439,7 +440,8 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 
   <section id="projects">
     <div class="wrap">
-      <h2 data-t="proj_h" style="margin-bottom:clamp(36px,4vw,56px)"></h2>
+      <h2 data-t="proj_h"></h2>
+      <p class="proj-note" data-t="proj_note"></p>
       <div class="grid" id="grid"></div>
     </div>
   </section>
@@ -702,12 +704,12 @@ ru:{
  r_cost:"Стоимость", r_time:"Срок", r_mon:"мес", r_empty:"Выберите хотя бы один этап", r_sup:"+ авторский надзор на период строительства",
  c_disc:"Стоимость и сроки ориентировочные и уточняются после знакомства с участком и задачей. Стоимость реализации включает строительные работы, материалы, оборудование и озеленение и сильно зависит от выбранных решений. Не входят проектирование и строительство зданий и наружных инженерных сетей. Курсы валют приблизительные.",
  nav_projects:"Проекты", nav_process:"Ход работы", nav_adv:"Что вы получаете", nav_contact:"Контакты",
- c1:"Бюро ландшафтной архитектуры", c2:"Промышленный дизайнер", c3:"Руководитель проектов",
+ c1:"Ландшафтная архитектура", c2:"Промышленный дизайнер", c3:"Руководитель проектов",
  s1:"лет опыта", s2:"реализованных проектов", s3:"награды у проектов",
  cta1:"Обсудить проект", cta3:"Рассчитать стоимость", cta2:"Смотреть проекты",
  svc_h:"Благоустройство под ключ", w1:"Среда", w2:"Детям", w3:"Спорт",
  w1d:["Парки и скверы", "Дворы", "Набережные", "Агротуристические объекты"], w2d:["Детские площадки", "Игровое оборудование"], w3d:["Спортивные площадки и корты", "Воркаут-зоны", "Зоны активного отдыха", "Памп-треки и скейт-парки", "Горнолыжные курорты"],
- proj_h:"Проекты",
+ proj_h:"Проекты", proj_note:"Часть проектов выполнена в команде других бюро — это указано в карточке проекта.",
  proc_h:"Ход работы",
  st1:"Анализ участка", st1d:["Оценка потенциала территории","Топосъёмка","Ограничения и разрешения","Фотофиксация"],
  st2:"Концепция", st2d:["Концептуальный альбом","Схема планировочной организации участка","Архитектурно-ландшафтный образ","Эскизные планы"],
@@ -739,12 +741,12 @@ en:{
  r_cost:"Cost", r_time:"Timeline", r_mon:"mo", r_empty:"Choose at least one stage", r_sup:"+ designer's supervision during construction",
  c_disc:"Cost and timeline are approximate and are refined once we know the site and the brief. The construction estimate covers works, materials, equipment and planting and depends heavily on the chosen solutions. Design and construction of buildings and external utility networks are not included. Exchange rates are approximate.",
  nav_projects:"Projects", nav_process:"Workflow", nav_adv:"What you get", nav_contact:"Contact",
- c1:"Landscape architecture studio", c2:"Industrial designer", c3:"Project manager",
+ c1:"Landscape architecture", c2:"Industrial designer", c3:"Project manager",
  s1:"years of experience", s2:"completed projects", s3:"awards for projects",
  cta1:"Discuss a project", cta3:"Estimate the cost", cta2:"See projects",
  svc_h:"Turnkey landscaping", w1:"Places", w2:"Kids", w3:"Sport",
  w1d:["Parks and squares", "Courtyards", "Embankments", "Agritourism sites"], w2d:["Playgrounds", "Custom play equipment"], w3d:["Sports grounds and courts", "Workout areas", "Active recreation areas", "Pump tracks and skate parks", "Ski resorts"],
- proj_h:"Projects",
+ proj_h:"Projects", proj_note:"Some projects were done as part of other studios’ teams; this is noted on each project card.",
  proc_h:"Workflow",
  st1:"Site analysis", st1d:["Assessment of the site's potential","Topographic survey","Constraints and permits","Photo survey"],
  st2:"Concept", st2d:["Concept book","Site layout plan","Architectural and landscape vision","Sketch plans"],
@@ -776,12 +778,12 @@ hy:{
  r_cost:"Արժեք", r_time:"Ժամկետ", r_mon:"ամիս", r_empty:"Ընտրեք առնվազն մեկ փուլ", r_sup:"+ հեղինակային հսկողություն շինարարության ընթացքում",
  c_disc:"Արժեքը և ժամկետները մոտավոր են և ճշգրտվում են տարածքին ու առաջադրանքին ծանոթանալուց հետո։ Իրականացման արժեքը ներառում է շինարարական աշխատանքները, նյութերը, սարքավորումները և կանաչապատումը և մեծապես կախված է ընտրված լուծումներից։ Չեն ներառվում շենքերի և արտաքին ինժեներական ցանցերի նախագծումն ու շինարարությունը։ Արժույթների փոխարժեքները մոտավոր են։",
  nav_projects:"Նախագծեր", nav_process:"Աշխատանքի ընթացքը", nav_adv:"Ինչ եք ստանում", nav_contact:"Կոնտակտներ",
- c1:"Լանդշաֆտային ճարտարապետության բյուրո", c2:"", c3:"",
+ c1:"Լանդշաֆտային ճարտարապետություն", c2:"", c3:"",
  s1:"տարվա փորձ", s2:"իրականացված նախագիծ", s3:"մրցանակ նախագծերի համար",
  cta1:"Քննարկել նախագիծը", cta3:"Հաշվել արժեքը", cta2:"",
  svc_h:"Բարեկարգում «բանալին ձեռքին»", w1:"Միջավայր", w2:"Երեխաներին", w3:"Սպորտ",
  w1d:["Այգիներ և պուրակներ", "Բակեր", "Ափամերձ գոտիներ", "Ագրոզբոսաշրջային օբյեկտներ"], w2d:["Մանկական խաղահրապարակներ", "Խաղային սարքավորումներ"], w3d:["Սպորտային հրապարակներ և կորտեր", "Վորքաութի գոտիներ", "Ակտիվ հանգստի գոտիներ", "Փամփ-թրեքներ և սքեյթ-պարկեր", "Լեռնադահուկային հանգստավայրեր"],
- proj_h:"Նախագծեր",
+ proj_h:"Նախագծեր", proj_note:"Նախագծերի մի մասն իրականացվել է այլ բյուրոների թիմերում. դա նշված է նախագծի քարտում։",
  proc_h:"Աշխատանքի ընթացքը",
  st1:"Տարածքի վերլուծություն", st1d:["Տարածքի ներուժի գնահատում","Տեղագրական հանույթ","Սահմանափակումներ և թույլտվություններ","Լուսանկարահանում"],
  st2:"Կոնցեպցիա", st2d:["Կոնցեպտուալ ալբոմ","Տարածքի հատակագծային կազմակերպման սխեմա","Ճարտարապետական և լանդշաֆտային կերպար","Էսքիզային հատակագծեր"],
@@ -805,52 +807,52 @@ hy:{
 
 var P=[
 {soon:true,img:["citybay-render"],
- ru:{t:"ЖК «Сити Бэй»",s:"Детские площадки · Москва",facts:["У Москвы-реки, Москва","4 500 м²","Спроектировано при бюро «Чехарда»"],
+ ru:{t:"ЖК «Сити Бэй»",s:"Детские площадки · Москва",facts:["У Москвы-реки, Москва","4 500 м²","В команде бюро «Чехарда»"],
   task:"Площадка для жителей на стилобате и общедоступная площадка внизу.",
   role:"Игровое оборудование от эскиза до модели для производства: лазательный «Бурелом», уличный конструктор по вальдорфскому принципу, тактильные столбы, гамаки из отсканированных брёвен, горка для малышей.",
   res:"Детская площадка сдана заказчику в 2025 году. Жилой комплекс в процессе строительства."},
- en:{t:"City Bay residential complex",s:"Playgrounds · Moscow",facts:["Moskva river, Moscow","4,500 m²","Designed at Chekharda bureau"],
+ en:{t:"City Bay residential complex",s:"Playgrounds · Moscow",facts:["Moskva river, Moscow","4,500 m²","With the Chekharda studio team"],
   task:"A residents' playground on the podium and a public playground below.",
   role:"Play equipment from sketch to production model: the “Windfall” climbing frame, an outdoor Waldorf-style construction set, tactile posts, hammocks made from 3D-scanned logs, a toddler slide.",
   res:"The playground was handed over to the client in 2025. The residential complex is under construction."}},
 {soon:true,img:["khachkar-square"],
- ru:{t:"Сквер у парка Хачкаров",s:"Благоустройство · Ереван",facts:["Ереван","350 м²","Спроектировано при бюро UrUrban"],
+ ru:{t:"Сквер у парка Хачкаров",s:"Благоустройство · Ереван",facts:["Ереван","350 м²","В команде бюро UrUrban"],
   about:"Тактический урбанизм как продолжение детской площадки «Вишапагорг»."},
- en:{t:"Khachkar Park square",s:"Public space · Yerevan",facts:["Yerevan","350 m²","Designed at UrUrban bureau"],
+ en:{t:"Khachkar Park square",s:"Public space · Yerevan",facts:["Yerevan","350 m²","With the UrUrban studio team"],
   about:"Tactical urbanism as an extension of the Vishapagorg playground."}},
 {img:["man-01","man-02","man-03","man-04","man-05","man-06","man-07","man-08","man-11","man-12","man-09","man-10","man-13"],
- ru:{t:"Армянские изобретатели",s:"Детская площадка · Ереван · 2026",facts:["Парк им. Мисака Манушяна, Ереван","675 м²","2026","Спроектировано при бюро UrUrban"],
+ ru:{t:"Армянские изобретатели",s:"Детская площадка · Ереван · 2026",facts:["Парк им. Мисака Манушяна, Ереван","675 м²","2026","В команде бюро UrUrban"],
   about:"Детская площадка расположена в оживлённом регулярном парке им. писателя Мисака Манушяна, в очень урбанизированной среде, посередине между двумя параллельными улицами — ключевыми в генплане 1924 г. архитектора Таманяна.\n\nНебольшой участок с деревьями и осевое расположение повлияли на решение проектировать площадку вверх, в виде башни.\n\nКонцепция развивает эту идею: вверх — это рост, развитие. А одним из двигателей развития является наука. Идея площадки объединяет всех армянских учёных — как из Армении, так и из диаспоры в других странах, к которой относился Мисак Манушян."},
- en:{t:"Armenian Inventors",s:"Playground · Yerevan · 2026",facts:["Misak Manouchian Park, Yerevan","675 m²","2026","Designed at UrUrban bureau"],
+ en:{t:"Armenian Inventors",s:"Playground · Yerevan · 2026",facts:["Misak Manouchian Park, Yerevan","675 m²","2026","With the UrUrban studio team"],
   about:"The playground sits in the busy formal park named after the writer Misak Manouchian, in a highly urbanised setting, midway between two parallel streets that are key to architect Tamanyan's 1924 master plan.\n\nThe small plot with trees and its position on the park's axis led to the decision to build the playground upwards, as a tower.\n\nThe concept develops this idea: upwards means growth and development, and one of the drivers of development is science. The playground brings together all Armenian scientists, both from Armenia and from the diaspora around the world, to which Misak Manouchian himself belonged."},
  pubs:[["Landezine","https://landezine-award.com/science-inside-out/"],["Armenpress: Nikol Pashinyan's visit|Armenpress: визит премьер-министра Никола Пашиняна","https://armenpress.am/en/article/1249407"]]},
 {img:["vish-03","vish-01","vish-05","vish-04","vish-02","vish-aerial","vish-06","vish-07","vish-08","vish-09","vish-10","vish-11","vish-12"],
- ru:{t:"Вишапагорг",s:"Детская площадка · Ереван · 2025",facts:["Парк Хачкаров, Ереван","800 м²","2025","Спроектировано при бюро UrUrban"],
+ ru:{t:"Вишапагорг",s:"Детская площадка · Ереван · 2025",facts:["Парк Хачкаров, Ереван","800 м²","2025","В команде бюро UrUrban"],
   about:"Детская площадка расположена вблизи Вернисажа — местной торговой и туристической точки притяжения, где одними из популярных товаров являются ковры и карпеты.\n\nКонцепция, вдохновлённая армянским ремеслом, заключается в нанесении узора ковра, его основных орнаментов и в оборудовании в виде драконов — одних из нескольких героев.\n\nТерритория узкая, расположена вдоль дороги и напротив мемориального сквера хачкаров, что повлияло на расположение и небольшую высоту оборудования.",
   role:"Детализация покрытия, разметка вместе с геодезистами и контроль укладки; цвета подобраны с учётом выгорания и пыли. Игровое оборудование и МАФ, зонирование озеленения, документация, авторский надзор.",
   res:"Реализовано в 2025 году."},
- en:{t:"Vishapagorg",s:"Playground · Yerevan · 2025",facts:["Khachkar Park, Yerevan","800 m²","2025","Designed at UrUrban bureau"],
+ en:{t:"Vishapagorg",s:"Playground · Yerevan · 2025",facts:["Khachkar Park, Yerevan","800 m²","2025","With the UrUrban studio team"],
   about:"The playground is close to the Vernissage, a local market and tourist attraction where carpets and rugs are among the most popular goods.\n\nInspired by Armenian craft, the concept transfers a carpet pattern and its main ornaments onto the ground and shapes the play equipment as dragons, one of the carpet's several characters.\n\nThe site is narrow, runs along a road and faces the khachkar memorial square, which shaped the layout and the low height of the equipment.",
   role:"Surfacing details, setting out with surveyors and laying control; colours chosen to allow for fading and dust. Play equipment and street furniture, planting zones, documentation, designer's supervision.",
   res:"Completed in 2025."},
  pubs:[["Armenian Weekly","https://armenianweekly.com/2026/04/21/the-new-urban-reality-of-yerevans-newest-parks/"],["ROQ Capital","https://roqcapital.am/en/media/roq-capital-vishapagorg-playground-khachkar-park"],["Public Radio of Armenia","https://en.armradio.am/2025/12/15/dragon-carpet-for-children-new-playground-opens-in-yerevan/"]]},
 {img:["karm-03","karm-01","karm-04","karm-07","karm-08","karm-09","karm-11","karm-12","karm-13","karm-14","karm-15","karm-17","karm-19","karm-20","karm-22"],
- ru:{t:"Кармрахайт",s:"Детская площадка · Ереван · 2025",facts:["Кольцевой парк, Ереван","1 995 м²","2025","Спроектировано при бюро UrUrban"],
+ ru:{t:"Кармрахайт",s:"Детская площадка · Ереван · 2025",facts:["Кольцевой парк, Ереван","1 995 м²","2025","В команде бюро UrUrban"],
   about:"Территория проектирования располагается в Кольцевом парке Еревана над убранной в коллектор рекой Гетар. Концепция площадки предполагает «восстановление» реки на поверхности: галечное дно, водоросли, водная гладь в виде крон деревьев и местная лососевая рыба — кармрахайт.\n\nОсновной задачей было создать разнообразное игровое пространство с выразительным центральным элементом, вписав его в окружение взрослых деревьев.",
   role:"Планировка участка и игровые сценарии, игровой комплекс от эскизов до окраски, МАФ индивидуального изготовления (радиусные скамьи, урны, стенды, горки, холмы, тоннель, навес), подбор оборудования, документация и авторский надзор.",
   res:"Реализовано в 2025 году."},
- en:{t:"Karmrakhayt",s:"Playground · Yerevan · 2025",facts:["Ring Park, Yerevan","1,995 m²","2025","Designed at UrUrban bureau"],
+ en:{t:"Karmrakhayt",s:"Playground · Yerevan · 2025",facts:["Ring Park, Yerevan","1,995 m²","2025","With the UrUrban studio team"],
   about:"The site lies in Yerevan's Ring Park, above the Getar river, which has been channelled into an underground culvert. The concept “restores” the river to the surface: a pebble bed, water plants, a water surface formed by the tree canopy, and the karmrakhayt, a local trout.\n\nThe main task was to create a varied play space with a striking centrepiece and fit it in among the mature trees.",
   role:"Site layout and play scenarios, the play structure from sketches to colour scheme, custom street furniture (curved benches, bins, stands, slides, mounds, a tunnel, a canopy), equipment selection, documentation and designer's supervision.",
   res:"Completed in 2025."},
  awards:[["MUSE Design Awards — Gold Winner","https://design.museaward.com/winners-info.php?id=31562"]],
  pubs:[["Landezine","https://landezine-award.com/karmrakhayt-playground-the-enchanted-world-of-the-hidden-river/"],["Armenian Weekly","https://armenianweekly.com/2026/04/21/the-new-urban-reality-of-yerevans-newest-parks/"]]},
 {img:["elm-01","elm-02","elm-03","elm-04","elm-05","elm-06","elm-07","elm-08","elm-09","v:elmay-v1","v:elmay-v2"],
- ru:{t:"Елмай",s:"Детский парк · Казань · 2024",facts:["Набережная Казанки, Казань","3,4 га","2024","Спроектировано при бюро «Чехарда»"],
+ ru:{t:"Елмай",s:"Детский парк · Казань · 2024",facts:["Набережная Казанки, Казань","3,4 га","2024","В команде бюро «Чехарда»"],
   about:"Парк «Елмай» является самым большим детским парком в Татарстане и состоит из главной детской площадки и игрового и научного оборудования, расположенного по территории парка.\n\nКонцепцией парка предусмотрены тематические маршруты, связанные с расположенной рядом рекой Казанкой: «Экология», «Жизнь реки» и «Река рассказывает истории».",
   role:"Промышленный дизайн научного игрового оборудования: «Судоходство» с движущимися картинками кораблей по принципу барьерной анимации, «Полезный мусор» о переработке, «Что скрывает вода?» с копиями находок из Казанки.",
   res:"Реализовано в 2024 году."},
- en:{t:"Elmay",s:"Children's park · Kazan · 2024",facts:["Kazanka embankment, Kazan","3.4 ha","2024","Designed at Chekharda bureau"],
+ en:{t:"Elmay",s:"Children's park · Kazan · 2024",facts:["Kazanka embankment, Kazan","3.4 ha","2024","With the Chekharda studio team"],
   about:"Elmay is the largest children's park in Tatarstan. It consists of a main playground and play and science equipment spread across the park.\n\nThe park's concept includes themed trails linked to the nearby Kazanka river: “Ecology”, “Life of the River” and “The River Tells Stories”.",
   role:"Industrial design of the science play equipment: “Shipping” with moving pictures of ships based on barrier-grid animation, “Useful Waste” about recycling, “What Does the Water Hide?” with replicas of finds from the Kazanka river.",
   res:"Completed in 2024."},
@@ -872,23 +874,23 @@ var P=[
 
 
 var HY_P=[
- {t:"«Սիթի Բեյ» բնակելի համալիր",s:"Մանկական խաղահրապարակներ · Մոսկվա",facts:["Մոսկվա գետի ափ, Մոսկվա","4 500 մ²","Նախագծվել է «Չեխարդա» բյուրոյում"],
+ {t:"«Սիթի Բեյ» բնակելի համալիր",s:"Մանկական խաղահրապարակներ · Մոսկվա",facts:["Մոսկվա գետի ափ, Մոսկվա","4 500 մ²","«Չեխարդա» բյուրոյի թիմում"],
   task:"Խաղահրապարակ բնակիչների համար՝ ստիլոբատի վրա, և հանրամատչելի խաղահրապարակ ներքևում։",
   role:"Խաղային սարքավորումներ՝ էսքիզից մինչև արտադրական մոդել. «Քամեկոտր» մագլցման համալիր, վալդորֆյան սկզբունքով բացօթյա կոնստրուկտոր, շոշափելի սյուներ, սկանավորված գերաններից համակներ, սահարան փոքրիկների համար։",
   res:"Մանկական խաղահրապարակը հանձնվել է պատվիրատուին 2025 թվականին։ Բնակելի համալիրը կառուցման փուլում է։"},
- {t:"Պուրակ Խաչքարերի այգու մոտ",s:"Բարեկարգում · Երևան",facts:["Երևան","350 մ²","Նախագծվել է UrUrban բյուրոյում"],
+ {t:"Պուրակ Խաչքարերի այգու մոտ",s:"Բարեկարգում · Երևան",facts:["Երևան","350 մ²","UrUrban բյուրոյի թիմում"],
   about:"Տակտիկական ուրբանիզմ՝ «Վիշապագորգ» մանկական խաղահրապարակի շարունակություն։"},
- {t:"Հայ գյուտարարներ",s:"Մանկական խաղահրապարակ · Երևան · 2026",facts:["Միսաք Մանուշյանի անվան այգի, Երևան","675 մ²","2026","Նախագծվել է UrUrban բյուրոյում"],
+ {t:"Հայ գյուտարարներ",s:"Մանկական խաղահրապարակ · Երևան · 2026",facts:["Միսաք Մանուշյանի անվան այգի, Երևան","675 մ²","2026","UrUrban բյուրոյի թիմում"],
   about:"Մանկական խաղահրապարակը գտնվում է գրող Միսաք Մանուշյանի անվան մարդաշատ կանոնավոր այգում՝ խիստ ուրբանիզացված միջավայրում, երկու զուգահեռ փողոցների միջև, որոնք առանցքային են ճարտարապետ Թամանյանի 1924 թվականի գլխավոր հատակագծում։\n\nԾառերով փոքր հողամասը և առանցքային դիրքը պայմանավորեցին խաղահրապարակը դեպի վեր՝ աշտարակի տեսքով նախագծելու որոշումը։\n\nԿոնցեպցիան զարգացնում է այս գաղափարը. դեպի վեր նշանակում է աճ, զարգացում։ Իսկ զարգացման շարժիչ ուժերից մեկը գիտությունն է։ Խաղահրապարակի գաղափարը միավորում է բոլոր հայ գիտնականներին՝ ինչպես Հայաստանից, այնպես էլ այլ երկրների սփյուռքից, որին պատկանում էր նաև Միսաք Մանուշյանը։"},
- {t:"Վիշապագորգ",s:"Մանկական խաղահրապարակ · Երևան · 2025",facts:["Խաչքարերի այգի, Երևան","800 մ²","2025","Նախագծվել է UrUrban բյուրոյում"],
+ {t:"Վիշապագորգ",s:"Մանկական խաղահրապարակ · Երևան · 2025",facts:["Խաչքարերի այգի, Երևան","800 մ²","2025","UrUrban բյուրոյի թիմում"],
   about:"Մանկական խաղահրապարակը գտնվում է Վերնիսաժի մոտ՝ առևտրի և զբոսաշրջության գրավիչ վայրի, որտեղ ամենապահանջված ապրանքներից են գորգերն ու կարպետները։\n\nՀայկական արհեստով ոգեշնչված կոնցեպցիան գորգի նախշը և դրա հիմնական զարդանախշերը տեղափոխում է ծածկույթի վրա, իսկ սարքավորումները ներկայացնում է վիշապների տեսքով՝ գորգի մի քանի հերոսներից մեկի։\n\nՏարածքը նեղ է, ձգվում է ճանապարհի երկայնքով և գտնվում է խաչքարերի հուշապուրակի դիմաց, ինչը պայմանավորեց սարքավորումների դասավորությունը և ոչ մեծ բարձրությունը։",
   role:"Ծածկույթի մանրամասնում, նշագծում գեոդեզիստների հետ և փռման վերահսկում. գույներն ընտրվել են՝ հաշվի առնելով գունաթափումն ու փոշին։ Խաղային սարքավորումներ և փոքր ճարտարապետական ձևեր, կանաչապատման գոտիավորում, փաստաթղթեր, հեղինակային հսկողություն։",
   res:"Իրականացվել է 2025 թվականին։"},
- {t:"Կարմրախայտ",s:"Մանկական խաղահրապարակ · Երևան · 2025",facts:["Օղակաձև այգի, Երևան","1 995 մ²","2025","Նախագծվել է UrUrban բյուրոյում"],
+ {t:"Կարմրախայտ",s:"Մանկական խաղահրապարակ · Երևան · 2025",facts:["Օղակաձև այգի, Երևան","1 995 մ²","2025","UrUrban բյուրոյի թիմում"],
   about:"Նախագծման տարածքը գտնվում է Երևանի Օղակաձև այգում՝ կոլեկտորի մեջ առնված Գետառ գետի վրա։ Խաղահրապարակի կոնցեպցիան ենթադրում է գետի «վերականգնում» մակերեսին՝ խճաքարե հատակ, ջրիմուռներ, ջրի հայելի՝ ծառերի սաղարթների տեսքով, և տեղական սաղմոնազգի ձուկը՝ կարմրախայտը։\n\nՀիմնական խնդիրն էր ստեղծել բազմազան խաղային տարածք՝ արտահայտիչ կենտրոնական տարրով՝ այն ներդաշնակեցնելով հասուն ծառերի միջավայրին։",
   role:"Տարածքի հատակագծում և խաղային սցենարներ, խաղային համալիր՝ էսքիզներից մինչև ներկում, անհատական պատրաստման փոքր ճարտարապետական ձևեր (շառավղային նստարաններ, աղբամաններ, վահանակներ, սահարաններ, բլուրներ, թունել, ծածկ), սարքավորումների ընտրություն, փաստաթղթեր և հեղինակային հսկողություն։",
   res:"Իրականացվել է 2025 թվականին։"},
- {t:"Էլմայ",s:"Մանկական այգի · Կազան · 2024",facts:["Կազանկա գետի ափ, Կազան","3,4 հա","2024","Նախագծվել է «Չեխարդա» բյուրոյում"],
+ {t:"Էլմայ",s:"Մանկական այգի · Կազան · 2024",facts:["Կազանկա գետի ափ, Կազան","3,4 հա","2024","«Չեխարդա» բյուրոյի թիմում"],
   about:"«Էլմայ» այգին Թաթարստանի ամենամեծ մանկական այգին է։ Այն բաղկացած է գլխավոր մանկական խաղահրապարակից և այգու ողջ տարածքում տեղադրված խաղային ու գիտական սարքավորումներից։\n\nԱյգու կոնցեպցիան նախատեսում է թեմատիկ երթուղիներ՝ կապված մոտակա Կազանկա գետի հետ՝ «Էկոլոգիա», «Գետի կյանքը» և «Գետը պատմում է»։",
   role:"Երթուղիների գիտական խաղային սարքավորումների արդյունաբերական դիզայն՝ «Նավագնացություն»՝ նավերի շարժվող պատկերներով (պատնեշային անիմացիայի սկզբունքով), «Օգտակար աղբ»՝ վերամշակման մասին, «Ի՞նչ է թաքցնում ջուրը»՝ Կազանկա գետում հայտնաբերված գտածոների կրկնօրինակներով։",
   res:"Իրականացվել է 2024 թվականին։"},
